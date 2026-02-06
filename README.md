@@ -1,69 +1,104 @@
-# FarmLokal Backend Assignment
+FarmLokal Backend Service
+Project Summary
 
-## Overview
-This project is a backend service built as part of the FarmLokal placement assignment.
-It focuses on performance, reliability, and clean system design for a hyperlocal marketplace use case.
+This repository contains a backend service developed for the FarmLokal backend assignment.
+The goal of the project is to demonstrate backend engineering practices such as scalability, fault tolerance, and efficient API design in a hyperlocal marketplace context.
 
-## Tech Stack
-- Node.js + TypeScript
-- Express
-- MySQL
-- Redis
-- Axios
+Technology Stack
 
-## Architecture Overview
-- Express-based REST API
-- MySQL for persistent product data
-- Redis for:
-  - OAuth token caching
-  - Distributed locking
-  - API response caching
-  - Idempotency handling for webhooks
+Node.js with TypeScript
 
-## Authentication (OAuth2 Client Credentials)
-- Implements OAuth2 Client Credentials flow
-- Access tokens are cached in Redis with TTL
-- Redis-based locking ensures concurrent requests do not trigger multiple token fetches
-- Token refresh happens automatically before expiry
+Express.js
 
-## External API Integrations
-### API A (Synchronous)
-- Timeout handling
-- Retry with exponential backoff
-- Designed to be resilient to transient failures
+MySQL
 
-### API B (Webhook-based)
-- Callback endpoint implemented
-- Redis-based idempotency ensures duplicate events are safely ignored
-- Safe retry handling
+Redis
 
-## Product Listing API
-### Endpoint
-`GET /api/products`
+Axios
 
-### Features
-- Cursor-based pagination
-- Sorting and filtering support
-- Indexed MySQL queries for performance
-- Redis response caching
+System Architecture
 
-### Performance Strategy
-- Cache-first reads using Redis
-- Minimal database queries per request
-- Indexes on frequently filtered and sorted fields
-- Designed to scale to 1M+ records
+RESTful APIs built using Express
 
-## Reliability & Performance
-- Redis caching
-- Rate limiting / locking mechanisms
-- Graceful handling of external API failures
+MySQL as the primary data store for product and transactional data
 
-## Trade-offs
-- Used TTL-based cache invalidation for simplicity
-- Mock OAuth provider used to focus on system design
-- Simulated large dataset instead of real 1M rows
+Redis used for:
 
-## Setup Instructions
-```bash
+OAuth access token storage
+
+Distributed locks for concurrency control
+
+API-level response caching
+
+Idempotency support for webhook processing
+
+Authentication (OAuth 2.0 – Client Credentials Flow)
+
+Implements OAuth 2.0 client credentials grant
+
+Access tokens are cached in Redis with an expiry time
+
+A Redis-based locking mechanism prevents duplicate token refresh requests
+
+Tokens are refreshed automatically before expiration
+
+Third-Party API Integrations
+External API A (Synchronous)
+
+Configured request timeouts
+
+Automatic retries with exponential backoff
+
+Designed to gracefully handle intermittent failures
+
+External API B (Webhook Driven)
+
+Webhook callback endpoint implemented
+
+Redis-backed idempotency key handling prevents duplicate processing
+
+Supports safe retry logic from the provider
+
+Product Catalog API
+Endpoint
+GET /api/products
+
+Capabilities
+
+Cursor-based pagination for large datasets
+
+Server-side sorting and filtering
+
+Optimized MySQL queries with indexes
+
+Redis-based response caching for frequently accessed data
+
+Performance Approach
+
+Cache-first strategy using Redis
+
+Reduced database access per request
+
+Proper indexing on high-cardinality columns
+
+Structured to handle datasets of 1M+ product records
+
+Reliability & Scalability Considerations
+
+Redis-backed caching and locking
+
+Defensive handling of third-party API errors
+
+Designed for horizontal scalability
+
+Design Trade-offs
+
+TTL-based cache invalidation chosen for simplicity
+
+OAuth provider mocked to emphasize backend design
+
+Large dataset behavior simulated instead of loading a full-scale production dataset
+
+Running the Project Locally
 npm install
 npm run dev
